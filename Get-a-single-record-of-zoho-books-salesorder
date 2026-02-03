@@ -1,0 +1,22 @@
+// Get a single sales order by ID
+salesorder_id = "YOUR_SALESORDER_ID";
+orgId = "YOUR_ORGANIZATION_ID";
+
+response = invokeurl
+[
+    url: "https://www.zohoapis.com/books/v3/salesorders/" + salesorder_id + "?organization_id=" + orgId
+    type: GET
+    connection: "zohobooks"
+];
+
+salesorder = response.get("salesorder");
+info salesorder;
+
+// Access specific fields
+salesorder_number = salesorder.get("salesorder_number");
+total = salesorder.get("total");
+date = salesorder.get("date");
+custom_fields = salesorder.get("custom_fields");
+
+info "Sales Order Number: " + salesorder_number;
+info "Total: " + total;
